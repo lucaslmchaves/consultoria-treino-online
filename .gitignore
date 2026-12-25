@@ -1,0 +1,18 @@
+# Dependências e build
+node_modules/
+dist/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Logs
+*.log
+
+# Editor e sistema
+.vscode/
+.idea/
+.vercel/
+.DS_Store
+Thumbs.db
+desktop.ini
