@@ -1,0 +1,10 @@
+# Só o necessário para montar o site entra na imagem.
+*
+!package.json
+!package-lock.json
+!.npmrc
+!index.html
+!vite.config.js
+!public
+!src
+!docker
