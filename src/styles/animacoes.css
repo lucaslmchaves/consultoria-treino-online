@@ -1,0 +1,92 @@
+/* A troca de tema é animada pelo código, sem o esmaecimento padrão. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Abertura: a linha é desenhada, o nome surge e a tela se recolhe. */
+  .abertura {
+    animation: abertura-sair 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.7s forwards;
+  }
+
+  .abertura-marca {
+    animation: surgir 0.7s ease-out 0.55s both;
+  }
+
+  .pulso {
+    stroke-dasharray: 1;
+    animation: desenhar 1.2s ease-in-out both;
+  }
+
+  .entrada {
+    --atraso: 0s;
+    --espera: 0s;
+    animation: surgir 0.7s ease-out calc(var(--espera) + var(--atraso)) both;
+  }
+
+  .entrada-2 {
+    --atraso: 0.1s;
+  }
+
+  .entrada-3 {
+    --atraso: 0.2s;
+  }
+
+  .entrada-4 {
+    --atraso: 0.3s;
+  }
+
+  html[data-abertura='sim'] .entrada {
+    --espera: 1.9s;
+  }
+
+  html[data-abertura='sim'] .capa .pulso {
+    animation-delay: 2s;
+  }
+
+  .menu-celular {
+    animation: surgir 0.25s ease-out both;
+  }
+
+  .revelar {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .revelado {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes desenhar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes abertura-sair {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}

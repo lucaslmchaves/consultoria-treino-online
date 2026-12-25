@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+@import './cores.css';
+@import './animacoes.css';
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-cartao: var(--cartao);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-linha: var(--linha);
+  --color-destaque: var(--destaque);
+  --color-sobre-destaque: var(--sobre-destaque);
+  --font-titulo: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Largura do conteúdo, respeitando o recorte da tela no celular deitado. */
+  .faixa {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .chamada {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--destaque);
+  }
+
+  .cartao {
+    border: 1px solid var(--linha);
+    border-radius: 1.5rem;
+    background: var(--cartao);
+    padding: 1.5rem;
+  }
+
+  .botao {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+  }
+
+  .botao:active {
+    transform: scale(0.97);
+  }
+
+  .botao-cheio {
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+  }
+
+  .botao-contorno {
+    border-color: var(--linha);
+    background: var(--cartao);
+  }
+
+  .botao-icone {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .menu-celular {
+    max-height: calc(100svh - 4rem);
+    overflow-y: auto;
+  }
+
+  .capa {
+    background:
+      radial-gradient(60rem 30rem at 50% -5rem, var(--brilho), transparent 70%),
+      repeating-linear-gradient(115deg, transparent 0 5.5rem, var(--rastro) 5.5rem 5.6rem);
+  }
+
+  .retrato {
+    border: 1px solid var(--destaque);
+    background: radial-gradient(circle at 30% 25%, var(--brilho), transparent 70%);
+    color: var(--destaque);
+  }
+
+  .rodape {
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+}

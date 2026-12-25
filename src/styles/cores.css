@@ -1,0 +1,26 @@
+:root,
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: #0b1210;
+  --cartao: #121c19;
+  --texto: #eef2e9;
+  --suave: #a3b1aa;
+  --linha: #25342f;
+  --destaque: #c8f25c;
+  --sobre-destaque: #0b1210;
+  --brilho: rgb(200 242 92 / 0.16);
+  --rastro: rgb(238 242 233 / 0.045);
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --fundo: #f5f3ec;
+  --cartao: #fffefa;
+  --texto: #12201b;
+  --suave: #4d5f57;
+  --linha: #dcd9cc;
+  --destaque: #1f6b4a;
+  --sobre-destaque: #ffffff;
+  --brilho: rgb(31 107 74 / 0.14);
+  --rastro: rgb(18 32 27 / 0.055);
+}
